@@ -8,8 +8,8 @@ import styles from "./craig.module.css";
 /**
  * The Craig Jones Update: for the launch window the homepage hero is Craig,
  * and that is the whole announcement. Nothing below the hero changes, so the
- * sub line carries what the update is. The title names him once; the plate
- * under the sprite gives only what the title does not, his belt and style.
+ * sub line carries what the update is. The title names him once; the line
+ * under the sprite is the one claim, away from the title and the copy.
  * The stores keep their place, so the first screen still sells the game.
  */
 /* Capped by height too, so the plate stays on a 720px-tall laptop screen. */
@@ -33,7 +33,6 @@ export default function CraigHero() {
             <br />
             Update
           </h1>
-          <CraigClaim />
           <p className={`${styles.heroSub} hidden lg:block animate-fade-up`} style={{ animationDelay: "0.2s" }}>
             Go out on the town with him. Fight him for the B-Team badge.
             Survive his Legendary Buggy Choke at the World Championship.
@@ -45,10 +44,7 @@ export default function CraigHero() {
             <div aria-hidden="true" className={styles.light} />
             <CraigSprite size={SIZE} entrance />
           </div>
-          <div className={styles.plate}>
-            <span className={styles.plateBelt}><i className={styles.belt} />Black Belt</span>
-            <span className={styles.plateStyle}>« Submission Specialist »</span>
-          </div>
+          <div className={styles.plate}><CraigClaim /></div>
         </div>
 
         <div className={`${styles.heroStores} animate-fade-up`} style={{ animationDelay: "0.35s" }}>

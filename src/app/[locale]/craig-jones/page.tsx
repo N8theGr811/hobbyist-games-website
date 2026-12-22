@@ -5,9 +5,6 @@ import { BeltBar } from "@/components/BeltStrip";
 import CraigUpdatePage from "@/components/craig/CraigUpdatePage";
 import { getI18n, pageMetadata } from "@/lib/i18n";
 
-/** Rebuilt hourly, so the Christmas gift leaves the page when it ends. */
-export const revalidate = 3600;
-
 type Props = { params: Promise<{ locale: string }> };
 
 /** English only for now, so both addresses name the English page as canonical. */

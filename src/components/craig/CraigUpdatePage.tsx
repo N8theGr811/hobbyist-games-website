@@ -18,18 +18,6 @@ const ITEMS = [
   { src: "/craig/icon-b-cream.png", name: "B-Cream", line: "+20 Escapes for three fights. -10 Submissions." },
 ];
 
-/** The rest of the release. The gift drops off the page once its window shuts. */
-const GIFT_ENDS = Date.parse("2026-12-27T00:00:00Z");
-const NEWS = [
-  { src: "/craig/vila-raiz.png", alt: "A street in Vila Raiz with a pet shop and tiled roofs", name: "Vila Raiz", line: "A Brazilian beach town with its own academy, pet shop and tournament." },
-  { src: "/craig/fighter-gi.png", alt: "A fighter in a blue gi and flip flops", name: "Gis and flip flops", line: "New gis and flip flops, plus new rashguards in the Pro Shop.", fighter: true },
-  { src: "/craig/fighter-christmas.png", alt: "A fighter in the red Christmas gi and Santa hat", name: "Christmas gift", line: "Play between 4 PM Pacific on December 23 and 4 PM on December 26 to get the Christmas gi and Santa hat.", fighter: true, ends: GIFT_ENDS },
-];
-
-function currentNews() {
-  return NEWS.filter((item) => !item.ends || Date.now() < item.ends);
-}
-
 /**
  * The Craig Jones Update page: one screenshot of a match with him, three
  * lines on what he does in the game, and the items his gym sells. In the
@@ -39,7 +27,6 @@ function currentNews() {
  * Nate, 2026-11-25: no clip, and nothing that reads as ad copy. Short statements.
  */
 export default function CraigUpdatePage() {
-  const news = currentNews();
   return (
     <div className={styles.scope}>
       <section className={styles.pageHero} aria-label="The Craig Jones Update">
@@ -51,7 +38,6 @@ export default function CraigUpdatePage() {
         <h1 className={`${styles.pageTitle} ${styles.updateTitle} animate-title-reveal`}>
           The <span className="whitespace-nowrap">Craig Jones</span> Update
         </h1>
-        <CraigClaim />
         <div className={`${styles.match} animate-fade-up`} style={{ animationDelay: "0.15s" }}>
           <MomentMedia
             locale="en"
@@ -62,6 +48,7 @@ export default function CraigUpdatePage() {
             }}
           />
         </div>
+        <CraigClaim />
         <ul className={styles.facts}>
           {FACTS.map(([first, second]) => (
             <li key={first}>{first}<br />{second}</li>
@@ -89,24 +76,11 @@ export default function CraigUpdatePage() {
       </section>
 
       <section className="relative isolate section-rhythm px-6 bg-pixel-grid overflow-hidden md:px-12">
-        <h2 className={`${H2} mb-14`}>Also In The Update.</h2>
-        <div className={`mx-auto grid gap-12 ${news.length === 3 ? "max-w-5xl md:grid-cols-3" : "max-w-3xl md:grid-cols-2"}`}>
-          {news.map((item) => (
-            <div key={item.name} className={styles.news}>
-              <div className={styles.newsShot}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.src} alt={item.alt} loading="lazy" className={item.fighter ? styles.fighter : undefined} />
-              </div>
-              <h3 className={styles.cardTitle}>{item.name}</h3>
-              <p className="max-w-[20rem] text-base leading-relaxed text-cream/70">{item.line}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="relative isolate section-rhythm px-6 bg-pixel-grid bg-pixel-grid-alt overflow-hidden md:px-12">
         <h2 className={`${H2} mb-10`}>Play Submission Saga.</h2>
         <div className="max-w-[640px] mx-auto"><StoreButtons /></div>
+        <p className="mt-10 text-center text-sm text-cream/60">
+          First pro grappler signed to a jiu-jitsu video game, as far as we know.
+        </p>
       </section>
     </div>
   );
