@@ -19,10 +19,8 @@ const ITEMS = [
 ];
 
 /**
- * The Craig Jones Update page: one screenshot of a match with him, three
- * lines on what he does in the game, and the items his gym sells. In the
- * screenshot the player holds side control with the three skill-tree moves
- * equipped, so the move row shows more of the game than the starting pair.
+ * The Craig Jones Update page: the B-Team poster, the claim, three lines on
+ * what he does in the game, and the items his gym sells.
  *
  * Nate, 2026-11-25: no clip, and nothing that reads as ad copy. Short statements.
  */
@@ -30,11 +28,7 @@ export default function CraigUpdatePage() {
   return (
     <div className={styles.scope}>
       <section className={styles.pageHero} aria-label="The Craig Jones Update">
-        {/* The link he posts lands here, so the game's name is the first thing on it. */}
-        <div className={`${styles.mark} ${styles.pageMark}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/hero/wordmark.png" alt="Submission Saga" />
-        </div>
+        {/* The poster carries the game's wordmark, so the page does not repeat it. */}
         <h1 className={`${styles.pageTitle} ${styles.updateTitle} animate-title-reveal`}>
           The <span className="whitespace-nowrap">Craig Jones</span> Update
         </h1>
@@ -43,8 +37,8 @@ export default function CraigUpdatePage() {
             locale="en"
             media={{
               kind: "image",
-              src: "/craig/match-kimura-buggy.png",
-              alt: "A match against Craig Jones in the World Championship arena. From side control you can go knee on belly to mount, attack a Kimura or take the back. You play the Kimura and he plays the Buggy Choke.",
+              src: "/craig/bteam-poster.png",
+              alt: "Craig Jones standing barefoot under the B Team sign, with tattooed arms, pink shades and a gold chain, surrounded by trophies, B-Team Brew and B-Cream",
             }}
           />
         </div>

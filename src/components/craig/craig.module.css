@@ -156,9 +156,8 @@
   background-image: radial-gradient(rgba(244, 235, 208, 0.025) 1px, transparent 1px);
   background-size: 14px 14px;
 }
-/* The update page's first screen: wordmark, title, the match. The screenshot
+/* The update page's first screen: title, then the poster, which
    takes whatever height those leave, so its bottom edge stays on screen. */
-.pageMark { width: 260px; margin: 0; }
 .pageTitle.updateTitle { font-size: clamp(22px, 3.2vw, 44px); }
 .match { width: min(100%, 1040px, calc((100svh - 326px) * 16 / 9)); min-width: min(100%, 520px); margin-top: 14px; }
 
@@ -184,7 +183,7 @@
   .facts li:first-child { border-left: 0; }
 }
 .pageTitle { font-family: var(--font-pixel); font-size: clamp(24px, 5.2vw, 60px); line-height: 1.2; text-transform: uppercase; text-shadow: 0.07em 0.07em 0 var(--pink-deep); }
-/* The one claim: under Craig on the homepage, under the match on his page. */
+/* The one claim: under Craig on the homepage, under the poster on his page. */
 .claim {
   max-width: 28rem;
   font-family: var(--font-pixel);
