@@ -1,0 +1,245 @@
+/* The Craig Jones Update. One event accent, B-Team pink, beside the
+   site's gold. Every gradient is banded: smooth ones dither on pixel art. */
+.scope {
+  --pink: #ff8fc2;
+  --pink-deep: #e8479c;
+  --navy: #0b1230;
+}
+
+/* ─── Sprite ─── */
+.sprite {
+  width: var(--s);
+  height: var(--s);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.idle {
+  background-size: calc(var(--s) * 2) var(--s);
+  animation: craig-idle 0.9s steps(2) infinite;
+}
+.walk {
+  background-size: calc(var(--s) * 9) var(--s);
+  background-position-x: calc(var(--s) * -1);
+  animation: craig-walk 0.72s steps(8) infinite;
+}
+@keyframes craig-idle { to { background-position-x: calc(var(--s) * -2); } }
+@keyframes craig-walk { to { background-position-x: calc(var(--s) * -9); } }
+
+/* He walks in from the right edge, stops on his mark and turns to camera. */
+.entrance { position: relative; width: var(--s); height: var(--s); }
+.entrance > * { position: absolute; inset: 0; }
+.walker { animation: craig-walk-in 1.7s linear both, craig-hide 0s 1.7s forwards; }
+.stander { opacity: 0; animation: craig-show 0s 1.7s forwards; }
+@keyframes craig-walk-in { from { transform: translateX(46vw); } to { transform: translateX(0); } }
+@keyframes craig-hide { to { visibility: hidden; } }
+@keyframes craig-show { to { opacity: 1; } }
+
+/* ─── Homepage hero ─── */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f4ebd0;
+  background-color: var(--navy);
+  background-image: radial-gradient(rgba(244, 235, 208, 0.025) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.heroLayout {
+  display: grid;
+  grid-template-areas: "copy" "fighter" "stores";
+  justify-items: center;
+  gap: 8px;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 92px 16px 28px;
+  text-align: center;
+}
+.heroCopy { grid-area: copy; }
+.heroFighter { grid-area: fighter; display: grid; justify-items: center; }
+/* His frame is empty above his head: on phones the copy takes that room, so
+   the store buttons stay on the first screen. */
+.heroFighter { margin-top: calc(var(--s) * -0.24); }
+.spot { position: relative; }
+.heroStores { grid-area: stores; display: grid; gap: 18px; width: 100%; max-width: 520px; }
+
+/* The existing PNG's artwork bounds, as the stock hero crops them. */
+.mark { position: relative; overflow: hidden; aspect-ratio: 1348 / 372; width: 264px; margin: 0 auto 24px; }
+.mark img { position: absolute; width: 160.2374%; max-width: none; height: auto; left: -29.8961%; top: -29.0323%; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+.chip { padding: 5px 7px 4px; background: var(--pink); color: var(--navy); letter-spacing: 0.08em; }
+.h1 {
+  margin-top: 18px;
+  font-family: var(--font-pixel);
+  font-size: clamp(26px, 4.1vw, 54px);
+  line-height: 1.15;
+  text-transform: uppercase;
+  /* A hard pixel shadow, the one place pink sits behind type. */
+  text-shadow: 0.07em 0.07em 0 var(--pink-deep);
+}
+.h1The {
+  display: block;
+  margin-bottom: 0.9em;
+  font-size: 0.42em;
+  letter-spacing: 0.12em;
+  color: var(--pink);
+  text-shadow: none;
+}
+.heroSub { max-width: 30rem; margin-inline: auto; font-size: 17px; line-height: 1.5; color: rgba(244, 235, 208, 0.8); }
+.heroMore {
+  justify-self: center;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+.heroMore:hover { color: #f4ebd0; }
+
+/* The light: floor circles only, one image drawn at the sprite's own pixel
+   size (make_spotlight.py) so its stair-steps match his. It is 1.5 frames wide
+   and its middle sits on the row his feet land on. */
+.light {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -12.5%;
+  width: 150%;
+  height: 37.5%;
+  transform: translateX(-50%);
+  background: url(/craig/spotlight.png) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+/* Clear of the pool, which lands an eighth of a frame below his feet. */
+.plate { margin-top: calc(var(--s) * 0.125 + 10px); display: grid; justify-items: center; gap: 8px; font-family: var(--font-vt323); font-size: 22px; line-height: 1; }
+.plateBelt { display: inline-flex; align-items: center; gap: 10px; color: rgba(244, 235, 208, 0.75); }
+.belt { display: inline-block; width: 46px; height: 6px; background: linear-gradient(90deg, #3a3a40 0 62%, #c8372d 62% 86%, #3a3a40 86%); }
+.plateStyle { color: rgba(244, 235, 208, 0.6); }
+
+@media (min-width: 1024px) {
+  .heroLayout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas: "copy fighter" "stores fighter";
+    align-items: center;
+    justify-items: start;
+    column-gap: 32px;
+    row-gap: 28px;
+    min-height: min(100svh, 860px);
+    padding: 112px 40px 56px;
+    text-align: left;
+  }
+  .heroCopy { align-self: end; }
+  .mark { width: 360px; margin: 0 0 34px; }
+  .heroStores { align-self: start; }
+  .heroFighter { justify-self: center; margin-top: 0; }
+  .heroSub { margin-inline: 0; margin-top: 22px; font-size: 19px; }
+  .heroMore { justify-self: start; }
+}
+
+/* ─── The update page ─── */
+.pageHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 96px 16px 36px;
+  text-align: center;
+  color: #f4ebd0;
+  background-color: var(--navy);
+  background-image: radial-gradient(rgba(244, 235, 208, 0.025) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+/* The update page's first screen: wordmark, title, the match. The screenshot
+   takes whatever height those leave, so its bottom edge stays on screen. */
+.pageMark { width: 260px; margin: 0; }
+.pageTitle.updateTitle { font-size: clamp(22px, 3.2vw, 44px); }
+.match { width: min(100%, 1040px, calc((100svh - 326px) * 16 / 9)); min-width: min(100%, 520px); margin-top: 14px; }
+
+/* Three lines under it, divided by hairlines and nothing else. */
+.facts {
+  display: grid;
+  width: 100%;
+  max-width: 1040px;
+  margin-top: 40px;
+  margin-bottom: 28px;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  line-height: 1.9;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+.facts li { padding: 22px 8px; border-top: 1px solid rgba(244, 235, 208, 0.14); }
+.facts li:first-child { border-top: 0; padding-top: 0; }
+@media (min-width: 768px) {
+  .facts { grid-template-columns: repeat(3, 1fr); font-size: 13px; }
+  .facts li, .facts li:first-child { padding: 4px 20px; border-top: 0; border-left: 1px solid rgba(244, 235, 208, 0.14); }
+  .facts li:first-child { border-left: 0; }
+}
+.pageTitle { font-family: var(--font-pixel); font-size: clamp(24px, 5.2vw, 60px); line-height: 1.2; text-transform: uppercase; text-shadow: 0.07em 0.07em 0 var(--pink-deep); }
+/* Nate's claim, with its footnote in the reading face right under it. */
+.claim {
+  margin: 18px auto 0;
+  max-width: 34rem;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--pink);
+}
+.claim small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-body), sans-serif;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(244, 235, 208, 0.65);
+}
+.pageHero .claim { margin-top: 0; }
+@media (min-width: 1024px) {
+  .claim { font-size: 14px; }
+  .heroCopy .claim { margin-inline: 0; }
+}
+.cardTitle { font-family: var(--font-pixel); font-size: 12px; line-height: 1.6; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pink); }
+.news { display: grid; gap: 14px; align-content: start; text-align: center; justify-items: center; }
+.newsShot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(244, 235, 208, 0.3);
+  border-radius: 10px;
+  background: #131a38;
+}
+.newsShot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.newsShot .fighter { object-fit: contain; padding: 8px; }
+.loot { display: grid; gap: 14px; justify-items: center; align-content: start; text-align: center; }
+.lootTile {
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  border: 1px solid rgba(244, 235, 208, 0.25);
+  border-radius: 12px;
+  background: #131a38;
+}
+.lootTile img { width: 96px; height: 96px; object-fit: contain; image-rendering: pixelated; }
+
+@media (prefers-reduced-motion: reduce) {
+  .idle, .walk { animation: none; }
+  .walker { display: none; }
+  .stander { opacity: 1; animation: none; }
+}

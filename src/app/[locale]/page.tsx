@@ -1,6 +1,7 @@
 import { getI18n, pageMetadata } from "@/lib/i18n";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import CraigHero from "@/components/craig/CraigHero";
 import TheGame from "@/components/TheGame";
 import GrapplersOnly from "@/components/GrapplersOnly";
 import Champion from "@/components/Champion";
@@ -29,7 +30,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       <Header locale={locale} />
       <main>
-        <Hero locale={locale} />
+        {/* The Craig Jones Update has the English hero for the launch window.
+            Keep only <Hero locale={locale} /> to end it. */}
+        {locale === "en" ? <CraigHero /> : <Hero locale={locale} />}
         <SectionBreak />
         <TheGame locale={locale} />
         <SectionBreak />

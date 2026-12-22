@@ -1,7 +1,7 @@
 /** Public pages and supported languages, shared by routing and search metadata. */
 export type Locale = "en" | "pt-BR";
 export const LOCALES: Locale[] = ["en", "pt-BR"];
-export const PAGE_PATHS = ["/", "/guide", "/glossary", "/shop", "/privacy", "/credits"];
+export const PAGE_PATHS = ["/", "/guide", "/glossary", "/shop", "/privacy", "/credits", "/craig-jones"];
 
 export const LANGUAGE_COOKIE = "submission_saga_language";
 export const LANGUAGE_QUERY = "lang";
