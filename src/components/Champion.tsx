@@ -25,8 +25,8 @@ export default function Champion({ locale = "en" }: { locale?: Locale }) {
           locale={locale}
           media={{
             kind: "image",
-            src: "/media/screenshots/world-champion-podium.png",
-            alt: "The black belt World Championship podium: you in first as World Champion, Gunner second, Linus third, with $10,000 and 2,200 XP awarded",
+            src: "/media/screenshots/world-champion-podium-craig.png",
+            alt: "The black belt World Championship podium under the arena lights: you in first as World Champion, Craig Jones second, Gunner third, with $8,000 and 2,200 XP awarded",
           }}
         />
       </div>
