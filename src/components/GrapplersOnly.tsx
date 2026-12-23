@@ -7,11 +7,11 @@ import Watermark from "./Watermark";
  *
  * TheGame argues the systems; this is the reason the game exists. No captions:
  * every shot already carries its own words (the Brew card's warning,
- * the Fake Tap, INFECTED), and the bag is a list every grappler recognises
+ * the Fake Tap, the lotion), and the bag is a list every grappler recognises
  * on sight. Two across rather than more, because these are dense UI and stop
  * reading at a quarter of the column.
  *
- * The Fake Tap and ringworm cards were captured from the game itself, in an
+ * The Fake Tap and lotion cards were captured from the game itself, in an
  * isolated project clone.
  */
 const SHOTS: { src: string; alt: string }[] = [
@@ -24,8 +24,8 @@ const SHOTS: { src: string; alt: string }[] = [
     alt: "The bag: a yerba mate gourd, two tubes of cream, a fishing rod, an electrolyte bottle, an acai bowl and a pint of B-Team Brew",
   },
   {
-    src: "/media/screenshots/mechanic-ringworm.png",
-    alt: "The INFECTED card: ringworm cuts Cardio and Strength by 25%, and the cure is Antifungal Cream",
+    src: "/media/screenshots/item-competition-lotion.png",
+    alt: "The Competition Lotion item card: +20 Escapes for 3 fights. Slick lotion that makes it hard for opponents to hold grips.",
   },
   {
     src: "/media/screenshots/item-b-team-brew.png",
