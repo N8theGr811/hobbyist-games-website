@@ -6,26 +6,26 @@ import Watermark from "./Watermark";
  * The items and mechanics only people who train will get.
  *
  * TheGame argues the systems; this is the reason the game exists. No captions:
- * every shot already carries its own words (the Brew card's warning, the
- * washing machine, INJURED), and the bag is a list every grappler recognises
+ * every shot already carries its own words (the Brew card's warning,
+ * the Fake Tap, INFECTED), and the bag is a list every grappler recognises
  * on sight. Two across rather than more, because these are dense UI and stop
  * reading at a quarter of the column.
  *
- * The injury card was rendered from the game's own ConditionModal in an
- * isolated project clone, over an empty scene, so the fighter is the default.
+ * The Fake Tap and ringworm cards were captured from the game itself, in an
+ * isolated project clone.
  */
 const SHOTS: { src: string; alt: string }[] = [
   {
-    src: "/media/screenshots/mechanic-injury.png",
-    alt: "The INJURED card: a leg injury that cuts leg locks by 50% and movement by 40%, and heals overnight",
+    src: "/media/screenshots/item-fake-tap.png",
+    alt: "The Fake Tap item card: escape one submission. Fake the tap and they let go. Not the most honorable trick to pull, but it can work.",
   },
   {
     src: "/media/screenshots/item-bag.png",
     alt: "The bag: a yerba mate gourd, two tubes of cream, a fishing rod, an electrolyte bottle, an acai bowl and a pint of B-Team Brew",
   },
   {
-    src: "/media/screenshots/mechanic-laundromat.png",
-    alt: "The laundromat washing your gear: a pixel washing machine mid-cycle with the WASH bar half full",
+    src: "/media/screenshots/mechanic-ringworm.png",
+    alt: "The INFECTED card: ringworm cuts Cardio and Strength by 25%, and the cure is Antifungal Cream",
   },
   {
     src: "/media/screenshots/item-b-team-brew.png",
